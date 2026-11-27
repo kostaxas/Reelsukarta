@@ -26,8 +26,8 @@ export const shows = [
   { date: '2027-02-19', time: '19:30', doors: '18:00', city: 'Panevėžys', venue: 'Desperado77', tickets: PAYSERA + 'panevezys' },
   { date: '2027-02-24', time: '20:00', doors: '19:00', city: 'Vilnius', venue: 'K2 Comedy Club', tickets: PAYSERA + 'vilnius' },
   { date: '2027-02-27', time: '19:00', doors: '18:00', city: 'Druskininkai', venue: 'Klubas AQUA', tickets: PAYSERA + 'druskininkai' },
-  { city: 'Anykščiai', tickets: '' },
-  { city: 'Alytus', tickets: '' },
+  { date: '2027-01-24', time: '18:00', doors: '17:00', city: 'Anykščiai', venue: 'Industrija', tickets: PAYSERA + 'anyksciai' },
+  { date: '2027-01-31', time: '18:00', doors: '17:00', city: 'Alytus', venue: 'Gardas', tickets: PAYSERA + 'alytus' },
 ]
 
 export const site = {
