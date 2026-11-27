@@ -1,0 +1,92 @@
+/* Reelsu karta: dark stage, warm spotlight accent. Colours live in custom properties. */
+:root {
+  --bg: #0E0D0C;
+  --card: #181614;
+  --ink: #F3EEE6;
+  --ink2: rgba(243, 238, 230, .66);
+  --line: rgba(243, 238, 230, .14);
+  --accent: #FF4D2E;
+  --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --r: 16px;
+  --pad: clamp(16px, 5vw, 64px);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2 { margin: 0; line-height: .95; letter-spacing: -.03em; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 24px;
+  padding: 16px var(--pad);
+  background: rgba(14, 13, 12, .82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
+.nav nav { display: flex; gap: 20px; margin-left: auto; }
+.nav nav a { text-decoration: none; color: var(--ink2); }
+.nav nav a:hover { color: var(--ink); }
+.lang { display: flex; gap: 4px; }
+.lang button {
+  font: 600 13px var(--sans); color: var(--ink2);
+  background: none; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 10px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+@media (max-width: 640px) { .nav nav { display: none; } .lang { margin-left: auto; } }
+
+.hero {
+  min-height: calc(100svh - 64px);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 64px var(--pad);
+  background: radial-gradient(60% 50% at 70% 20%, rgba(255, 77, 46, .22), transparent 70%);
+}
+.kicker { margin: 0 0 16px; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; }
+.hero h1 { font-size: clamp(56px, 14vw, 200px); font-weight: 900; }
+.sub { max-width: 36ch; font-size: clamp(18px, 2.2vw, 24px); color: var(--ink2); margin: 24px 0 32px; }
+
+.btn {
+  display: inline-block; flex-shrink: 0;
+  padding: 12px 20px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;
+  transition: transform .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-big { padding: 16px 28px; font-size: 18px; }
+.btn-ghost { background: none; border: 1px solid var(--line); color: var(--ink2); }
+.btn-ghost:hover { transform: none; }
+
+.section { padding: clamp(64px, 10vw, 128px) var(--pad); border-top: 1px solid var(--line); }
+.section h2 { font-size: clamp(40px, 7vw, 88px); font-weight: 900; margin-bottom: 40px; }
+.lead { max-width: 60ch; font-size: clamp(18px, 2vw, 22px); color: var(--ink2); margin: 0; }
+.empty { color: var(--ink2); font-size: 20px; margin: 0; }
+
+.shows { list-style: none; margin: 0; padding: 0; }
+.show {
+  display: flex; align-items: center; gap: clamp(16px, 4vw, 48px);
+  padding: 24px 0; border-bottom: 1px solid var(--line);
+}
+.show-date { display: flex; flex-direction: column; align-items: center; min-width: 56px; }
+.show-day { font-size: 36px; font-weight: 900; line-height: 1; }
+.show-month { text-transform: uppercase; font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+.show-place { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.show-city { font-size: clamp(20px, 3vw, 28px); font-weight: 800; }
+.show-venue { color: var(--ink2); }
+
+.mail { display: inline-block; margin-top: 24px; font-size: clamp(20px, 3vw, 32px); font-weight: 800; color: var(--accent); }
+.socials { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 24px 0 0; }
+.socials a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+.socials a:hover { border-color: var(--ink); }
+
+.footer { padding: 32px var(--pad); border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
