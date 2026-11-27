@@ -22,6 +22,8 @@ Open `src/content.js` and add one line per show to `shows`:
 ## Where things live
 
 - `src/content.js`: shows, e-mail, Instagram links and which photos go where.
+- `src/i18n.jsx`: every piece of interface text in Lithuanian and English. Visitors switch with LT/EN
+  in the nav (or the menu on phones); `?lang=en` in a link opens the English version.
 - `src/App.jsx`: page sections (nav, hero, about, Patėvio Diskografija, contact, footer).
 - `src/Reel.jsx`: the Instagram-style photo player in the hero.
 - `src/PhotoStack.jsx`: the shuffling photo pile in "Apie".
@@ -29,15 +31,16 @@ Open `src/content.js` and add one line per show to `shows`:
 - `src/styles.css`: colours (top of file, taken from the poster), type and all animations.
 - `public/img/`: web-ready photos. `docs/BRIEF.md`: the project brief.
 
-## Adding photos
+## Adding or changing photos
 
-Originals stay outside the repo. Convert them to WebP (two sizes each) with:
+Originals stay outside the repo. Name the photo in `src/content.js` by its original file name
+(lower-case, no extension), then cut every photo for its frame (tall reel, 4:5 cards, square sleeves):
 
 ```
-node scripts/optimize-images.mjs "<folder with originals>" tour
+node scripts/build-images.mjs --tour "<folder with tour originals>" --disko "<folder with Patėvio Diskografija originals>"
 ```
 
-Then reference them in `src/content.js` by path without the size suffix, e.g. `/img/tour/21-img-7000`.
+Frame shapes and sizes live in `src/slots.js`.
 
 ## Deploying
 

@@ -60,5 +60,3 @@ export function useRevealOnScroll() {
     return () => io.disconnect()
   }, [])
 }
-
-export const srcSet = (base) => `${base}-640.webp 640w, ${base}-1280.webp 1280w`

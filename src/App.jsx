@@ -1,17 +1,33 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { comedians, diskografija, reel, shows, site, stack } from './content.js'
-import { useRevealOnScroll, srcSet } from './hooks.js'
+import { useRevealOnScroll } from './hooks.js'
+import { imgSrc } from './slots.js'
+import { LANGS, pick, useLang } from './i18n.jsx'
 import Reel from './Reel.jsx'
 import PhotoStack from './PhotoStack.jsx'
 import Shows from './Shows.jsx'
 import { Arrow, Check, Close, Copy, Instagram, Mail, Menu } from './Icons.jsx'
 
+// Section ids stay Lithuanian in both languages so shared links keep working.
 const NAV = [
-  { id: 'pagrindinis', label: 'Pagrindinis' },
-  { id: 'pasirodymai', label: 'Pasirodymai' },
-  { id: 'apie', label: 'Apie' },
-  { id: 'kontaktai', label: 'Kontaktai' },
+  { id: 'pagrindinis', key: 'home' },
+  { id: 'pasirodymai', key: 'shows' },
+  { id: 'apie', key: 'about' },
+  { id: 'kontaktai', key: 'contact' },
 ]
+
+function LangSwitch({ className = '' }) {
+  const { lang, setLang, t } = useLang()
+  return (
+    <div className={`lang ${className}`} role="group" aria-label={t.nav.lang}>
+      {LANGS.map((l) => (
+        <button key={l} type="button" lang={l} title={t.nav.switchTo[l]} aria-pressed={lang === l} onClick={() => setLang(l)}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 function useActiveSection() {
   const [active, setActive] = useState('pagrindinis')
@@ -30,6 +46,7 @@ function useActiveSection() {
 }
 
 function Nav() {
+  const { lang, t } = useLang()
   const active = useActiveSection()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -53,7 +70,7 @@ function Nav() {
     window.addEventListener('resize', measure)
     document.fonts?.ready.then(measure)
     return () => window.removeEventListener('resize', measure)
-  }, [active])
+  }, [active, lang])
 
   // The page is scroll-locked while the menu is open, so close it first, then scroll.
   const go = (e, id) => {
@@ -77,28 +94,29 @@ function Nav() {
   return (
     <header className={`nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="nav-bar">
-        <a href="#pagrindinis" className="nav-logo" aria-label={`${site.name}, į pradžią`}>
+        <a href="#pagrindinis" className="nav-logo" aria-label={`${site.name}, ${t.nav.logo}`}>
           <img src="/img/logo.webp" alt="" width="140" height="70" />
         </a>
-        <nav aria-label="Pagrindinė navigacija" className="nav-links-wrap">
+        <nav aria-label={t.nav.label} className="nav-links-wrap">
           <ul className="nav-links" ref={listRef}>
             {pill && <li className="nav-pill" aria-hidden="true" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} />}
             {NAV.map((n) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} data-id={n.id} aria-current={active === n.id ? 'true' : undefined}>
-                  {n.label}
+                  {t.nav[n.key]}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        <a href="#pasirodymai" className="btn btn-nav">Bilietai</a>
+        <LangSwitch className="lang-bar" />
+        <a href="#pasirodymai" className="btn btn-nav">{t.nav.tickets}</a>
         <button
           type="button"
           className="nav-burger"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? 'Uždaryti meniu' : 'Atidaryti meniu'}
+          aria-label={open ? t.nav.close : t.nav.open}
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <Close /> : <Menu />}
@@ -110,12 +128,13 @@ function Nav() {
           {NAV.map((n, k) => (
             <li key={n.id} style={{ '--i': k }}>
               <a href={`#${n.id}`} onClick={(e) => go(e, n.id)} aria-current={active === n.id ? 'true' : undefined}>
-                {n.label}
+                {t.nav[n.key]}
               </a>
             </li>
           ))}
         </ul>
         <div className="menu-foot">
+          <LangSwitch className="lang-menu" />
           {comedians.map((c) => (
             <a key={c.handle} href={c.instagram} target="_blank" rel="noopener noreferrer">
               <Instagram /> @{c.handle}
@@ -144,16 +163,17 @@ function BowlLines() {
 }
 
 function Hero({ onShare }) {
+  const { t } = useLang()
   return (
     <section id="pagrindinis" className="hero" aria-labelledby="hero-title">
       <BowlLines />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="hero-kicker" data-enter style={{ '--d': '0ms' }}>Stand-up komedijos turas</p>
+          <p className="hero-kicker" data-enter style={{ '--d': '0ms' }}>{t.hero.kicker}</p>
           <h1 id="hero-title" className="hero-logo" data-enter="pop" style={{ '--d': '90ms' }}>
             <img src="/img/logo.webp" alt={site.name} width="1400" height="700" fetchpriority="high" />
           </h1>
-          <ul className="hero-tags" aria-label="Scenoje">
+          <ul className="hero-tags" aria-label={t.hero.onStage}>
             {comedians.map((c, k) => (
               <li key={c.handle} className={`tag tag-${k}`} data-enter={k ? 'right' : 'left'} style={{ '--d': `${340 + k * 90}ms` }}>
                 <a href={c.instagram} target="_blank" rel="noopener noreferrer">{c.name}</a>
@@ -161,13 +181,13 @@ function Hero({ onShare }) {
             ))}
           </ul>
           <p className="hero-sub" data-enter style={{ '--d': '480ms' }}>
-            Antrasis Godos ir Kristupo turas. Ilgiau nei 30 sekundžių ir be „skip“ mygtuko.
+            {t.hero.sub}
           </p>
           <div className="hero-ctas" data-enter style={{ '--d': '560ms' }}>
             <a href="#pasirodymai" className="btn btn-primary">
-              Žiūrėti datas <Arrow />
+              {t.hero.cta} <Arrow />
             </a>
-            <a href="#apie" className="btn btn-ghost">Kas jie tokie?</a>
+            <a href="#apie" className="btn btn-ghost">{t.hero.who}</a>
           </div>
         </div>
         <div className="hero-reel" data-enter="rise" style={{ '--d': '220ms' }}>
@@ -179,13 +199,9 @@ function Hero({ onShare }) {
 }
 
 function Marquee() {
-  const words = [
-    'Stand-up komedijos turas',
-    'Goda Ančiukaitytė',
-    'Kristupas Šileika',
-    shows.length ? 'Bilietai jau parduodami' : 'Datos netrukus',
-    'Antrasis turas',
-  ]
+  const { t } = useLang()
+  const m = t.marquee
+  const words = [m.kicker, 'Goda Ančiukaitytė', 'Kristupas Šileika', shows.length ? m.onSale : m.soon, m.second]
   const row = (hidden) => (
     <div className="marquee-row" aria-hidden={hidden || undefined}>
       {words.map((w) => (
@@ -207,30 +223,23 @@ function Marquee() {
 }
 
 function About() {
+  const { lang, t } = useLang()
+  const a = t.about
   return (
     <section id="apie" className="section about" aria-labelledby="about-title">
       <div className="wrap about-grid">
         <div className="about-copy">
-          <p className="kicker" data-reveal>Apie</p>
+          <p className="kicker" data-reveal>{a.kicker}</p>
           <h2 id="about-title" className="title" data-reveal>
-            <span className="title-mask"><span>Viskas prasidėjo</span></span>{' '}
-            <span className="title-mask"><span>prie alaus</span></span>
+            <span className="title-mask"><span>{a.title[0]}</span></span>{' '}
+            <span className="title-mask"><span>{a.title[1]}</span></span>
           </h2>
           <div className="about-text" data-reveal>
             <p>
-              Goda ir Kristupas komedijos pasaulyje atsirado beveik tuo pačiu metu ir kažkaip labai greitai susidraugavo.
-              Tuo metu viskas buvo nauja, įdomu, o vakarai po pasirodymų dažniausiai nesibaigdavo nulipus nuo scenos.{' '}
-              <mark className="stroke">Vienas aliukas, antras aliukas</mark>, daug žvengimo, pokalbių apie svajones ir planų,
-              kurie tuo metu gal net atrodė nelabai realūs.
+              {a.p1a} <mark className="stroke">{a.highlight}</mark>{a.p1b}
             </p>
-            <p>
-              Va taip ir gimė šitas duetas. Vėliau atsirado vis daugiau projektų, tiek kartu, tiek atskirai, o dabar, nors
-              bendrų projektų gal ir mažiau, draugystė niekur nedingo.
-            </p>
-            <p className="about-punch">
-              Ir panašu, kad tų kalbų prie alaus būta ne veltui, nes šiandien Goda ir Kristupas leidžiasi jau į antrąjį savo
-              komedijos turą!
-            </p>
+            <p>{a.p2}</p>
+            <p className="about-punch">{a.p3}</p>
           </div>
         </div>
         <div className="about-visual" data-reveal>
@@ -239,54 +248,50 @@ function About() {
       </div>
 
       <div className="wrap duo">
-        {comedians.map((c, k) => (
-          <a
-            key={c.handle}
-            className="duo-card"
-            href={c.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-reveal
-            style={{ '--i': k }}
-          >
-            <span className="duo-photo">
-              <img src={`${c.photo}-640.webp`} srcSet={srcSet(c.photo)} sizes="(max-width: 700px) 92vw, 46vw" alt={c.alt} loading="lazy" decoding="async" width="640" height="960" />
-            </span>
-            <span className="duo-meta">
-              <span className="duo-name">{c.name}</span>
-              <span className="duo-handle"><Instagram /> @{c.handle} <Arrow className="duo-arrow" /></span>
-            </span>
-          </a>
-        ))}
+        {comedians.map((c, k) => {
+          const img = imgSrc('duo', c.photo)
+          return (
+            <a key={c.handle} className="duo-card" href={c.instagram} target="_blank" rel="noopener noreferrer" data-reveal style={{ '--i': k }}>
+              <span className="duo-photo">
+                <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 700px) 90vw, 46vw" alt={pick(c.alt, lang)} loading="lazy" decoding="async" width={img.width} height={img.height} />
+              </span>
+              <span className="duo-meta">
+                <span className="duo-name">{c.name}</span>
+                <span className="duo-handle"><Instagram /> @{c.handle} <Arrow className="duo-arrow" /></span>
+              </span>
+            </a>
+          )
+        })}
       </div>
     </section>
   )
 }
 
 function Diskografija() {
+  const { lang, t } = useLang()
   return (
     <section id="diskografija" className="section disko" aria-labelledby="disko-title">
       <div className="wrap">
         <header className="section-head disko-head">
-          <p className="kicker" data-reveal>Pirmasis turas</p>
+          <p className="kicker" data-reveal>{t.disko.kicker}</p>
           <h2 id="disko-title" className="title" data-reveal>
             <span className="title-mask"><span>Patėvio</span></span>{' '}
             <span className="title-mask"><span>Diskografija</span></span>
           </h2>
-          <p className="disko-lead" data-reveal>
-            Prieš Reels’ų Kartą buvo „Patėvio Diskografija“, pirmasis bendras Godos ir Kristupo turas. Gėlėta sofa,
-            sena radija ir tapetai, kuriuos atsimena kiekviena močiutė.
-          </p>
+          <p className="disko-lead" data-reveal>{t.disko.lead}</p>
         </header>
         <ul className="sleeves">
-          {diskografija.map((p, k) => (
-            <li key={p.src} className="sleeve" style={{ '--i': k }} data-reveal>
-              <span className="vinyl" aria-hidden="true"><span className="vinyl-label" /></span>
-              <span className="sleeve-cover">
-                <img src={`${p.src}-640.webp`} alt={p.alt} loading="lazy" decoding="async" width="640" height="640" />
-              </span>
-            </li>
-          ))}
+          {diskografija.map((p, k) => {
+            const img = imgSrc('disko', p.photo)
+            return (
+              <li key={p.photo} className="sleeve" style={{ '--i': k }} data-reveal>
+                <span className="vinyl" aria-hidden="true"><span className="vinyl-label" /></span>
+                <span className="sleeve-cover">
+                  <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 700px) 40vw, (max-width: 1080px) 28vw, 290px" alt={pick(p.alt, lang)} loading="lazy" decoding="async" width={img.width} height={img.height} />
+                </span>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
@@ -294,12 +299,14 @@ function Diskografija() {
 }
 
 function Contact({ toast }) {
+  const { t } = useLang()
+  const c = t.contact
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(site.email)
       setCopied(true)
-      toast('El. paštas nukopijuotas')
+      toast(c.toast)
       setTimeout(() => setCopied(false), 1800)
     } catch {
       window.location.href = `mailto:${site.email}`
@@ -308,32 +315,32 @@ function Contact({ toast }) {
   return (
     <section id="kontaktai" className="section contact" aria-labelledby="contact-title">
       <div className="wrap">
-        <p className="kicker" data-reveal>Kontaktai</p>
+        <p className="kicker" data-reveal>{c.kicker}</p>
         <h2 id="contact-title" className="title" data-reveal>
-          <span className="title-mask"><span>Rašykit</span></span>
+          <span className="title-mask"><span>{c.title}</span></span>
         </h2>
         <p className="contact-lead" data-reveal>
-          Renginiai, spauda, bendradarbiavimas ar tiesiog norit pasakyt, kad buvo juokinga.
+          {c.lead}
         </p>
         <div className="contact-mail" data-reveal>
           <a className="mail-link" href={`mailto:${site.email}`}>
             <span className="mail-user">reelsukarta</span><span className="mail-domain">@gmail.com</span>
           </a>
           <div className="mail-actions">
-            <a className="btn btn-primary" href={`mailto:${site.email}`}><Mail /> Parašyti laišką</a>
+            <a className="btn btn-primary" href={`mailto:${site.email}`}><Mail /> {c.write}</a>
             <button type="button" className="btn btn-ghost" onClick={copy}>
-              {copied ? <Check /> : <Copy />} {copied ? 'Nukopijuota' : 'Kopijuoti adresą'}
+              {copied ? <Check /> : <Copy />} {copied ? c.copied : c.copy}
             </button>
           </div>
         </div>
         <ul className="socials" data-reveal>
-          {comedians.map((c) => (
-            <li key={c.handle}>
-              <a href={c.instagram} target="_blank" rel="noopener noreferrer" className="social">
-                <img src={`${c.photo}-640.webp`} alt="" width="56" height="56" loading="lazy" />
+          {comedians.map((p) => (
+            <li key={p.handle}>
+              <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="social">
+                <img src={imgSrc('avatar', p.photo).src} alt="" width="56" height="56" loading="lazy" />
                 <span>
-                  <span className="social-name">{c.first}</span>
-                  <span className="social-handle">@{c.handle}</span>
+                  <span className="social-name">{p.first}</span>
+                  <span className="social-handle">@{p.handle}</span>
                 </span>
                 <Instagram className="social-ig" />
               </a>
@@ -346,12 +353,13 @@ function Contact({ toast }) {
 }
 
 function Footer() {
+  const { t } = useLang()
   return (
     <footer className="footer">
       <div className="wrap footer-row">
         <img src="/img/logo.webp" alt={site.name} width="160" height="80" loading="lazy" className="footer-logo" />
-        <p>© {new Date().getFullYear()} {site.name}. Stand-up komedijos turas.</p>
-        <a href="#pagrindinis" className="footer-top">Į viršų ↑</a>
+        <p>© {new Date().getFullYear()} {site.name}. {t.footer.tagline}</p>
+        <a href="#pagrindinis" className="footer-top">{t.footer.top}</a>
       </div>
     </footer>
   )
@@ -374,24 +382,25 @@ function useToast() {
 }
 
 export default function App() {
+  const { t } = useLang()
   const [toast, toastNode] = useToast()
   useRevealOnScroll()
 
   const share = async () => {
-    const data = { title: `${site.name} · stand-up turas`, url: site.url }
+    const data = { title: `${site.name} · ${t.share.title}`, url: site.url }
     if (navigator.share) {
       try { await navigator.share(data) } catch {}
       return
     }
     try {
       await navigator.clipboard.writeText(site.url)
-      toast('Nuoroda nukopijuota')
+      toast(t.share.toast)
     } catch {}
   }
 
   return (
     <>
-      <a href="#main" className="skip">Pereiti prie turinio</a>
+      <a href="#main" className="skip">{t.skip}</a>
       <Nav />
       <main id="main">
         <Hero onShare={share} />

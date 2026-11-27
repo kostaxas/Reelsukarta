@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { useOnScreen, usePageVisible, useReducedMotion, srcSet } from './hooks.js'
+import { useOnScreen, usePageVisible, useReducedMotion } from './hooks.js'
 import { Heart, Pause, Play, Share, Ticket, Note } from './Icons.jsx'
 import { comedians, site } from './content.js'
+import { imgSrc } from './slots.js'
+import { pick, useLang } from './i18n.jsx'
 
 const DURATION = 3600 // ms each photo stays up
 const FX = ['circle', 'wipe', 'slice'] // reveal styles, cycled
@@ -9,6 +11,8 @@ const FX = ['circle', 'wipe', 'slice'] // reveal styles, cycled
 // An Instagram-reels style photo player: progress bars, tap left/right, hold to pause,
 // double-tap to like. Pauses off screen, in a hidden tab, and starts paused under reduced motion.
 export default function Reel({ items, onShare }) {
+  const { lang, t } = useLang()
+  const r = t.reel
   const reduced = useReducedMotion()
   const visible = usePageVisible()
   const [ref, onScreen] = useOnScreen({ threshold: 0.3 })
@@ -39,30 +43,23 @@ export default function Reel({ items, onShare }) {
     const held = press.current && Date.now() - press.current > 260
     press.current = 0
     if (held) return // it was a press-and-hold to pause, not a tap (keyboard clicks have no press)
-    const r = e.currentTarget.parentElement.getBoundingClientRect()
-    const x = e.clientX ? ((e.clientX - r.left) / r.width) * 100 : dir > 0 ? 80 : 20
-    const y = e.clientY ? ((e.clientY - r.top) / r.height) * 100 : 50
+    const box = e.currentTarget.parentElement.getBoundingClientRect()
+    const x = e.clientX ? ((e.clientX - box.left) / box.width) * 100 : dir > 0 ? 80 : 20
+    const y = e.clientY ? ((e.clientY - box.top) / box.height) * 100 : 50
     go(i + dir, { x, y })
   }
 
   const like = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
+    const box = e.currentTarget.getBoundingClientRect()
     setLiked(true)
-    setBurst({ x: e.clientX - r.left, y: e.clientY - r.top, key: Date.now() })
+    setBurst({ x: e.clientX - box.left, y: e.clientY - box.top, key: Date.now() })
   }
 
   const holdOn = () => { press.current = Date.now(); setHolding(true) }
   const holdOff = () => setHolding(false)
 
   return (
-    <div
-      className="reel"
-      ref={ref}
-      role="region"
-      aria-roledescription="nuotraukų karuselė"
-      aria-label="Turo nuotraukos"
-      data-paused={paused || undefined}
-    >
+    <div className="reel" ref={ref} role="region" aria-roledescription={r.role} aria-label={r.region} data-paused={paused || undefined}>
       <div className="reel-bars" aria-hidden="true">
         {items.map((_, k) => (
           <span key={k} className="reel-bar">
@@ -79,18 +76,13 @@ export default function Reel({ items, onShare }) {
       <div className="reel-head">
         <span className="reel-avatars" aria-hidden="true">
           {comedians.map((c) => (
-            <img key={c.handle} src={`${c.photo}-640.webp`} alt="" width="32" height="32" />
+            <img key={c.handle} src={imgSrc('avatar', c.photo).src} alt="" width="32" height="32" />
           ))}
         </span>
         <span className="reel-who">
-          <b>goda_anc</b> ir <b>kristupas.sileika</b>
+          <b>goda_anc</b> {r.and} <b>kristupas.sileika</b>
         </span>
-        <button
-          type="button"
-          className="reel-icon-btn"
-          onClick={() => setUserPaused((p) => !p)}
-          aria-label={userPaused ? 'Leisti nuotraukas' : 'Sustabdyti nuotraukas'}
-        >
+        <button type="button" className="reel-icon-btn" onClick={() => setUserPaused((p) => !p)} aria-label={userPaused ? r.play : r.pause}>
           {userPaused ? <Play /> : <Pause />}
         </button>
       </div>
@@ -106,9 +98,10 @@ export default function Reel({ items, onShare }) {
       >
         {items.map((it, k) => {
           const state = k === i ? 'active' : k === prev ? 'leaving' : undefined
+          const img = imgSrc('reel', it.photo)
           return (
             <div
-              key={it.src}
+              key={it.photo}
               className="reel-slide"
               data-state={state}
               data-fx={FX[k % FX.length]}
@@ -118,12 +111,12 @@ export default function Reel({ items, onShare }) {
             >
               {seen.has(k) && (
                 <img
-                  src={`${it.src}-640.webp`}
-                  srcSet={srcSet(it.src)}
-                  sizes="(max-width: 900px) 80vw, 420px"
-                  alt={it.alt}
-                  width="640"
-                  height="960"
+                  src={img.src}
+                  srcSet={img.srcSet}
+                  sizes="(max-width: 900px) 84vw, 400px"
+                  alt={pick(it.alt, lang)}
+                  width={img.width}
+                  height={img.height}
                   draggable="false"
                   fetchpriority={k === 0 ? 'high' : undefined}
                   decoding="async"
@@ -133,8 +126,8 @@ export default function Reel({ items, onShare }) {
           )
         })}
 
-        <button type="button" className="reel-zone prev" onClick={onZone(-1)} aria-label="Ankstesnė nuotrauka" />
-        <button type="button" className="reel-zone next" onClick={onZone(1)} aria-label="Kita nuotrauka" />
+        <button type="button" className="reel-zone prev" onClick={onZone(-1)} aria-label={r.prev} />
+        <button type="button" className="reel-zone next" onClick={onZone(1)} aria-label={r.next} />
 
         {burst && (
           <span key={burst.key} className="reel-burst" style={{ left: burst.x, top: burst.y }} onAnimationEnd={() => setBurst(null)} aria-hidden="true">
@@ -144,19 +137,13 @@ export default function Reel({ items, onShare }) {
       </div>
 
       <div className="reel-side">
-        <button
-          type="button"
-          className={`reel-act ${liked ? 'is-liked' : ''}`}
-          aria-pressed={liked}
-          aria-label="Patinka"
-          onClick={() => setLiked((l) => !l)}
-        >
+        <button type="button" className={`reel-act ${liked ? 'is-liked' : ''}`} aria-pressed={liked} aria-label={r.like} onClick={() => setLiked((l) => !l)}>
           <Heart filled={liked} />
         </button>
-        <a className="reel-act" href="#pasirodymai" aria-label="Į pasirodymų sąrašą">
+        <a className="reel-act" href="#pasirodymai" aria-label={r.toShows}>
           <Ticket />
         </a>
-        <button type="button" className="reel-act" aria-label="Pasidalinti svetaine" onClick={onShare}>
+        <button type="button" className="reel-act" aria-label={r.share} onClick={onShare}>
           <Share />
         </button>
       </div>
@@ -167,8 +154,8 @@ export default function Reel({ items, onShare }) {
           <Note />
           <span className="reel-sound-clip">
             <span className="reel-sound-track">
-              <span>Originalus garsas · {site.name} · antrasis turas ·&nbsp;</span>
-              <span>Originalus garsas · {site.name} · antrasis turas ·&nbsp;</span>
+              <span>{r.sound} · {site.name} · {r.second} ·&nbsp;</span>
+              <span>{r.sound} · {site.name} · {r.second} ·&nbsp;</span>
             </span>
           </span>
         </div>
