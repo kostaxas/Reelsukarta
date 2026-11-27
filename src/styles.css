@@ -443,7 +443,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
   transform: rotate(-8deg);
   background: var(--lilac);
 }
-.stub.is-teaser .stub-day { color: var(--pink-deep); }
+.stub.is-teaser .stub-day, .stub.is-tba .stub-day { color: var(--pink-deep); }
+.stub.is-tba { background: var(--pink-hi); }
 .redact { display: block; height: 34px; border-radius: 6px; background: var(--navy); opacity: 0.9; }
 .redact.thin { height: 14px; opacity: 0.45; }
 .stub.is-teaser .stamp { animation: stamp 2.8s var(--ease-pop) infinite; animation-delay: calc(var(--i) * 400ms); }
