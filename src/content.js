@@ -1,73 +1,76 @@
-// All site copy and tour data lives here. Edit both languages (lt, en).
+// Everything you edit day to day lives in this file.
 //
-// SHOWS: add one entry per show. Dates are YYYY-MM-DD; past shows hide themselves.
-// `tickets` is the full link to the ticket page (Bilietai.lt, Paysera, etc.).
-// Set `soldOut: true` to show "Išparduota" instead of the button.
+// ── PASIRODYMAI (tour dates) ────────────────────────────────────────────────
+// Add one entry per show. Past dates hide themselves automatically.
+//   date:    'YYYY-MM-DD'
+//   time:    '19:00'                  (optional)
+//   city:    'Vilnius'
+//   venue:   'Teatro salė'
+//   tickets: 'https://www.paysera.lt/...'   full Paysera link; leave '' until sales open
+//   soldOut: true                      (optional) shows "Išparduota" instead of the button
 //
 // Example:
-//   { date: '2027-02-14', time: '19:00', city: 'Vilnius', venue: 'Teatro salė', tickets: 'https://...' },
+//   { date: '2027-02-14', time: '19:00', city: 'Vilnius', venue: 'Teatro salė', tickets: 'https://www.paysera.lt/...' },
+//
+// While this list is empty, the site shows a "dates coming soon" teaser.
 export const shows = [
-  // TODO: add real tour dates
 ]
 
-export const contact = {
-  email: '', // TODO: booking / press e-mail
-  instagram: '', // TODO: full Instagram link
-  tiktok: '', // TODO: full TikTok link
-  youtube: '', // TODO: full YouTube link
+export const site = {
+  name: 'Reels’ų Karta',
+  email: 'reelsukarta@gmail.com',
+  url: 'https://reelsukarta.vercel.app',
 }
 
-export const LANGS = ['lt', 'en']
+export const comedians = [
+  {
+    name: 'Goda Ančiukaitytė',
+    first: 'Goda',
+    handle: 'goda_anc',
+    instagram: 'https://www.instagram.com/goda_anc/',
+    photo: '/img/tour/17-img-6611',
+    alt: 'Goda Ančiukaitytė mėlynu džemperiu su nėriniais, įtariai žiūri į kamerą',
+  },
+  {
+    name: 'Kristupas Šileika',
+    first: 'Kristupas',
+    handle: 'kristupas.sileika',
+    instagram: 'https://www.instagram.com/kristupas.sileika/',
+    photo: '/img/tour/16-img-6610',
+    alt: 'Kristupas Šileika iš arti, pakėlęs antakį, už jo krepšinio aikštelės tinklas',
+  },
+]
 
-export const copy = {
-  lt: {
-    nav: { dates: 'Datos', about: 'Apie', contact: 'Kontaktai', tickets: 'Bilietai' },
-    hero: {
-      kicker: 'Stand-up komedijos turas',
-      title: 'Reelsu karta',
-      sub: 'Vakaras gyvai, be filtrų ir be „skip“ mygtuko.',
-      cta: 'Žiūrėti datas',
-    },
-    dates: {
-      title: 'Turo datos',
-      buy: 'Bilietai',
-      soldOut: 'Išparduota',
-      empty: 'Datos skelbiamos netrukus. Sekite mus socialiniuose tinkluose.',
-    },
-    about: {
-      title: 'Apie turą',
-      text: 'Čia bus trumpas turo aprašymas: kas lipa į sceną, apie ką šis vakaras ir kodėl verta ateiti.',
-    },
-    contact: {
-      title: 'Kontaktai',
-      text: 'Renginių organizavimo, spaudos ir bendradarbiavimo klausimais rašykite.',
-    },
-    footer: 'Visos teisės saugomos.',
-    locale: 'lt-LT',
-  },
-  en: {
-    nav: { dates: 'Dates', about: 'About', contact: 'Contact', tickets: 'Tickets' },
-    hero: {
-      kicker: 'Stand-up comedy tour',
-      title: 'Reelsu karta',
-      sub: 'A live night with no filters and no skip button.',
-      cta: 'See dates',
-    },
-    dates: {
-      title: 'Tour dates',
-      buy: 'Tickets',
-      soldOut: 'Sold out',
-      empty: 'Dates coming soon. Follow us on social media.',
-    },
-    about: {
-      title: 'About the tour',
-      text: 'A short description of the tour goes here: who is on stage, what the night is about and why you should come.',
-    },
-    contact: {
-      title: 'Contact',
-      text: 'For bookings, press and partnerships, get in touch.',
-    },
-    footer: 'All rights reserved.',
-    locale: 'en-GB',
-  },
-}
+// Photos for the reel in the hero. `src` is the file name without the -640/-1280 suffix.
+export const reel = [
+  { src: '/img/tour/4-img-6154', alt: 'Kristupas ir Goda iš viršaus, abu raukosi į kamerą rožinėje riedlenčių aikštelėje' },
+  { src: '/img/tour/9-img-6416', alt: 'Kristupas ir Goda šaukia į kamerą' },
+  { src: '/img/tour/10-img-6425', alt: 'Goda ir Kristupas pasilenkę prie kameros mėlynais kostiumais su nėriniais' },
+  { src: '/img/tour/18-img-6659', alt: 'Kristupas plačiai šypsosi, Goda nusileidusi saulės akinius' },
+  { src: '/img/tour/1-img-6143', alt: 'Kristupas susiraukęs, Goda išsižiojusi rožinėje aikštelėje' },
+  { src: '/img/tour/11-img-6471', alt: 'Goda ir Kristupas paplūdimio tinklinio aikštelėje, žiūri į kamerą iš apačios' },
+  { src: '/img/tour/20-img-6278', alt: 'Goda su saulės akiniais šaukia, Kristupas pasilenkęs virš jos' },
+  { src: '/img/tour/3-img-6223', alt: 'Kristupas su krepšinio kamuoliu, Goda su saulės akiniais iškišusi liežuvį' },
+]
+
+// Photos for the shuffle stack in "Apie".
+export const stack = [
+  { src: '/img/tour/2-img-6146', alt: 'Kristupas ir Goda tarp rožinių aikštelės sienų, abu skeptiškai žiūri į kamerą' },
+  { src: '/img/tour/14-img-6571', alt: 'Goda rodo pirštais, Kristupas šypsosi' },
+  { src: '/img/tour/7-img-6306', alt: 'Goda spiria koja ant Kristupo pečių, fone Vilniaus dangoraižiai' },
+  { src: '/img/tour/12-img-6478', alt: 'Goda ir Kristupas iš arti paplūdimio tinklinio aikštelėje' },
+  { src: '/img/tour/8-img-6338', alt: 'Goda ir Kristupas šypsosi rožinėje riedlenčių aikštelėje' },
+  { src: '/img/tour/19-img-6227', alt: 'Kristupas meta krepšinio kamuolį, Goda su saulės akiniais' },
+]
+
+// The first tour, "Patėvio Diskografija".
+export const diskografija = [
+  { src: '/img/diskografija/img-9748', alt: 'Goda ir Kristupas šaukia į seną radiją ant sovietinės sofos' },
+  { src: '/img/diskografija/img-9729', alt: 'Kristupas su kepure iškišęs liežuvį' },
+  { src: '/img/diskografija/img-9743', alt: 'Goda ir Kristupas ant gėlėtos sofos, nespalvota nuotrauka' },
+  { src: '/img/diskografija/img-9750', alt: 'Goda ir Kristupas krenta nuo sofos su radija' },
+  { src: '/img/diskografija/img-9737', alt: 'Kristupas kilnoja kepurę oranžinėje šviesoje' },
+  { src: '/img/diskografija/img-9735', alt: 'Goda šoka prie durų, nespalvota nuotrauka' },
+  { src: '/img/diskografija/img-9745', alt: 'Goda ir Kristupas ant sofos su radija, šalia prožektorius' },
+  { src: '/img/diskografija/img-9747', alt: 'Goda ir Kristupas tingiai išsitiesę ant sofos' },
+]

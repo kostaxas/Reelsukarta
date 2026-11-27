@@ -1,25 +1,46 @@
-# Reelsu karta: stand-up tour website
+# Reels’ų Karta: stand-up tour website
 
-React + Vite, same setup as the VarmoCraft site. Vercel detects it automatically
-(framework: Vite, build: `npm run build`, output: `dist`).
+React + Vite. Vercel builds it automatically (framework: Vite, build: `npm run build`, output: `dist`).
 
 ```
 npm install
 npm run dev
 ```
 
+## Adding tour dates and tickets
+
+Open `src/content.js` and add one line per show to `shows`:
+
+```js
+{ date: '2027-02-14', time: '19:00', city: 'Vilnius', venue: 'Teatro salė', tickets: 'https://www.paysera.lt/...' },
+```
+
+- `tickets` empty (`''`) shows "Bilietai netrukus"; add the Paysera link when sales open.
+- `soldOut: true` shows an "Išparduota" stamp.
+- Past dates hide themselves. While the list is empty, the site shows a "coming soon" teaser.
+
 ## Where things live
 
-- `src/content.js`: **everything you edit day to day.** Tour dates (`shows`), contact e-mail and
-  social links (`contact`), and all page text in Lithuanian and English (`copy`).
-  Past show dates hide themselves automatically.
-- `src/App.jsx`: the page (header, hero, dates, about, contact, footer).
-- `src/styles.css`: colours and layout. Colours are custom properties at the top.
-- `index.html`: page title, description and share text.
-- `public/`: favicon, and later photos (`public/img/`).
-- `vercel.json`: cache headers.
+- `src/content.js`: shows, e-mail, Instagram links and which photos go where.
+- `src/App.jsx`: page sections (nav, hero, about, Patėvio Diskografija, contact, footer).
+- `src/Reel.jsx`: the Instagram-style photo player in the hero.
+- `src/PhotoStack.jsx`: the shuffling photo pile in "Apie".
+- `src/Shows.jsx`: the ticket stubs.
+- `src/styles.css`: colours (top of file, taken from the poster), type and all animations.
+- `public/img/`: web-ready photos. `docs/BRIEF.md`: the project brief.
+
+## Adding photos
+
+Originals stay outside the repo. Convert them to WebP (two sizes each) with:
+
+```
+node scripts/optimize-images.mjs "<folder with originals>" tour
+```
+
+Then reference them in `src/content.js` by path without the size suffix, e.g. `/img/tour/21-img-7000`.
 
 ## Deploying
 
-The GitHub repo is connected to Vercel. Every push to `main` goes live; every other branch
-gets its own preview link.
+The GitHub repo is connected to Vercel. Every push to `main` goes live at reelsukarta.vercel.app;
+every other branch gets its own preview link. The pre-redesign version is kept on the
+`backup/pre-redesign` branch.
