@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { comedians, diskografija, reel, shows, site, stack } from './content.js'
-import { useRevealOnScroll } from './hooks.js'
+import { useOnScreen, useRevealOnScroll } from './hooks.js'
 import { imgSrc } from './slots.js'
 import { LANGS, pick, useLang } from './i18n.jsx'
 import Reel from './Reel.jsx'
@@ -201,6 +201,7 @@ function Hero({ onShare }) {
 function Marquee() {
   const { t } = useLang()
   const m = t.marquee
+  const [ref, onScreen] = useOnScreen({ threshold: 0 })
   const words = [m.kicker, 'Goda Ančiukaitytė', 'Kristupas Šileika', shows.length ? m.onSale : m.soon, m.second]
   const row = (hidden) => (
     <div className="marquee-row" aria-hidden={hidden || undefined}>
@@ -213,7 +214,7 @@ function Marquee() {
     </div>
   )
   return (
-    <div className="marquee" role="presentation">
+    <div className="marquee" role="presentation" ref={ref} data-off={onScreen ? undefined : ''}>
       <div className="marquee-track">
         {row(false)}
         {row(true)}
