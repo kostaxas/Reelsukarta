@@ -865,3 +865,21 @@ html.player-open { overflow: hidden; }
   .player-bar { padding-left: 14px; }
   .player-title { font-size: 14px; }
 }
+
+/* "Čia tik dalis": these are the most-watched picks, the rest lives on their channels */
+.media-more {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px;
+  margin-top: clamp(64px, 8vw, 104px); padding: clamp(24px, 3vw, 36px) clamp(24px, 3.4vw, 44px);
+  border: 3px solid var(--ink); border-radius: var(--radius); background: var(--navy); color: var(--cream);
+  box-shadow: 0 8px 0 var(--ink);
+}
+.media-more-copy { flex: 1 1 320px; }
+.media-more-title { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(34px, 4vw, 52px); line-height: 1.1; text-transform: uppercase; color: var(--lilac); }
+.media-more-text { margin: 0; max-width: 40ch; font-size: 18px; }
+.media-more-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-more { --bg: var(--cream); --fg: var(--ink); border-color: var(--ink); min-height: 48px; padding: 0 20px; font-family: var(--font-body); font-weight: 700; font-size: 16px; text-transform: none; letter-spacing: 0; }
+@media (hover: hover) and (pointer: fine) { .btn-more:hover { --bg: var(--lilac); } }
+@media (max-width: 700px) {
+  .media-more-links { width: 100%; flex-direction: column; }
+  .btn-more { width: 100%; justify-content: flex-start; }
+}

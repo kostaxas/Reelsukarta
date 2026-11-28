@@ -25,6 +25,9 @@ export const Pause = (p) => (
 export const Play = (p) => (
   <svg {...base} {...p}><path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" /></svg>
 )
+export const YouTube = (p) => (
+  <svg {...base} {...p}><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9.2v5.6l4.8-2.8-4.8-2.8Z" fill="currentColor" /></svg>
+)
 export const Mail = (p) => (
   <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>
 )

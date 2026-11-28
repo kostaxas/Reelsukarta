@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { comedians, media, youtubeChannel } from './content.js'
 import { imgSrc } from './slots.js'
 import { pick, useLang } from './i18n.jsx'
-import { Arrow, Close, Instagram, Play } from './Icons.jsx'
+import { Arrow, Close, Instagram, Play, YouTube } from './Icons.jsx'
 
 // ── Player: one pop-up for YouTube and Instagram. Nothing from either site loads until a card is
 // pressed; the cards are real links, so ctrl/cmd-click or JS-off still opens the original.
@@ -236,6 +236,27 @@ export function MediaSection() {
               ))}
             </ul>
           </div>
+        </div>
+
+        <div className="media-more" data-reveal>
+          <div className="media-more-copy">
+            <p className="media-more-title">{m.moreTitle}</p>
+            <p className="media-more-text">{m.moreText}</p>
+          </div>
+          <ul className="media-more-links">
+            <li>
+              <a className="btn btn-more" href={youtubeChannel} target="_blank" rel="noopener noreferrer">
+                <YouTube /> (Ne)girdėti
+              </a>
+            </li>
+            {comedians.map((c) => (
+              <li key={c.handle}>
+                <a className="btn btn-more" href={c.instagram} target="_blank" rel="noopener noreferrer">
+                  <Instagram /> @{c.handle}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
