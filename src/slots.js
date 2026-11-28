@@ -8,12 +8,18 @@ export const SLOTS = {
   disko: { ratio: 1, widths: [500, 900] }, // record sleeves, up to ~290px wide
 }
 
+// Video covers (made by scripts/build-media.mjs, kept apart so build-images.mjs never wipes them).
+export const MEDIA_SLOTS = {
+  yt: { ratio: 16 / 9, widths: [640, 1280] }, // YouTube covers, up to ~700px wide
+  ig: { ratio: 9 / 16, widths: [360, 640] }, // Instagram reel covers, up to ~300px wide
+}
+
 export const imgSrc = (slot, photo) => {
-  const { widths } = SLOTS[slot]
+  const { widths, ratio } = SLOTS[slot] || MEDIA_SLOTS[slot]
   return {
     src: `/img/${slot}/${photo}-${widths[0]}.webp`,
     srcSet: widths.map((w) => `/img/${slot}/${photo}-${w}.webp ${w}w`).join(', '),
     width: widths[0],
-    height: Math.round(widths[0] / SLOTS[slot].ratio),
+    height: Math.round(widths[0] / ratio),
   }
 }

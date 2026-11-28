@@ -19,6 +19,20 @@ Open `src/content.js` and add one line per show to `shows`:
 - `soldOut: true` shows an "Išparduota" stamp.
 - Past dates hide themselves. While the list is empty, the site shows a "coming soon" teaser.
 
+## Adding videos
+
+Videos live in `media` in `src/content.js` (podcast, the "Reaguojam" series, reels, solo videos, and the
+two reels in Patėvio Diskografija). Add one line, then make its cover:
+
+```
+node scripts/build-media.mjs --covers "<folder>"
+```
+
+YouTube covers download by themselves. Instagram won't give covers to a script, so save each reel's
+cover as `<reel id>.jpg` in that folder (the id is the part after `/reel/` in the link). A reel that
+Instagram won't play on other sites (usually because of music) gets `embed: false` and opens Instagram
+instead of the pop-up player.
+
 ## Where things live
 
 - `src/content.js`: shows, e-mail, Instagram links and which photos go where.
@@ -28,6 +42,7 @@ Open `src/content.js` and add one line per show to `shows`:
 - `src/Reel.jsx`: the Instagram-style photo player in the hero.
 - `src/PhotoStack.jsx`: the shuffling photo pile in "Apie".
 - `src/Shows.jsx`: the ticket stubs.
+- `src/Media.jsx`: the video section, the tour reels and the pop-up player.
 - `src/styles.css`: colours (top of file, taken from the poster), type and all animations.
 - `public/img/`: web-ready photos. `docs/BRIEF.md`: the project brief.
 

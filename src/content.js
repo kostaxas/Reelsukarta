@@ -99,3 +99,35 @@ export const diskografija = [
   { photo: 'img_9745', alt: { lt: 'Goda ir Kristupas ant sofos su radija, šalia prožektorius', en: 'Goda and Kristupas on the sofa with a radio, a studio light beside them' } },
   { photo: 'img_9747', alt: { lt: 'Goda ir Kristupas tingiai išsitiesę ant sofos', en: 'Goda and Kristupas sprawled lazily on the sofa' } },
 ]
+
+// Videos. YouTube covers are downloaded by scripts/build-media.mjs; Instagram covers have to be
+// saved by hand as <id>.jpg into the --covers folder (Instagram doesn't hand them out to scripts).
+// `who`: 'duo' | 'goda' | 'kristupas'. Titles are the videos' own (Lithuanian in both languages).
+const yt = (id, rest) => ({ kind: 'yt', id, url: `https://www.youtube.com/watch?v=${id}`, ...rest })
+const ig = (handle, id, rest) => ({ kind: 'ig', id, handle, url: `https://www.instagram.com/${handle}/reel/${id}/`, ...rest })
+
+export const youtubeChannel = 'https://www.youtube.com/@Negird%C4%97ti'
+
+export const media = {
+  podcast: yt('HVekJ5NIdwQ', { who: 'duo', label: 'Negirdėti #6', title: 'Apie tėvus, koncertus ir Vitos skyrybas, ft. Vita Žiba' }),
+  series: [
+    yt('Zy_arM_daeU', { who: 'duo', label: 'Reaguojam #2', title: 'Sesės sode: nauja sekta? Pelenė princesė' }),
+    yt('XqYXS9mibJQ', { who: 'duo', label: 'Reaguojam #9', title: 'Iškritimas ir girtas naujokas! Kelias į žvaigždes' }),
+  ],
+  reels: [
+    ig('kristupas.sileika', 'DP9XQssjDVX', { who: 'duo', title: 'Locationas išjungtas' }),
+    ig('goda_anc', 'DA3s6LQsE_k', { who: 'duo', title: 'Šeimos istorija' }),
+    ig('kristupas.sileika', 'DOD6GVhDHlC', { who: 'duo', title: 'Mergos' }),
+  ],
+  solo: [
+    yt('ZjcUTyoweyA', { who: 'kristupas', label: 'Prie Šilo', title: 'Kaziuko mugė, suvirinimas ir apgavystės' }),
+    yt('C8cGhiabuqU', { who: 'kristupas', title: '7 dienos be telefono. Pakeitė mano gyvenimą' }),
+    yt('H908-EiqVtc', { who: 'goda', label: 'Goda ir visi jos vyrai #1', title: 'Pravirkdžiau Emilį Jokūbą' }),
+  ],
+  // Reels from the first tour, shown in the Patėvio Diskografija section.
+  disko: [
+    // embed: false = Instagram won't play this one on other sites (music rights), so it opens Instagram.
+    ig('goda_anc', 'DOp0gBSiO3Y', { who: 'duo', embed: false, title: { lt: 'Turo anonsas', en: 'Tour trailer' } }),
+    ig('goda_anc', 'DRHtUFkCDqU', { who: 'duo', title: { lt: 'Ačiū, Alytau!', en: 'Thank you, Alytus!' } }),
+  ],
+}

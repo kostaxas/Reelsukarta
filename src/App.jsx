@@ -6,6 +6,7 @@ import { LANGS, pick, useLang } from './i18n.jsx'
 import Reel from './Reel.jsx'
 import PhotoStack from './PhotoStack.jsx'
 import Shows from './Shows.jsx'
+import { DiskoReels, MediaSection, PlayerProvider } from './Media.jsx'
 import { Arrow, Check, Close, Copy, Instagram, Mail, Menu } from './Icons.jsx'
 
 // Section ids stay Lithuanian in both languages so shared links keep working.
@@ -32,11 +33,12 @@ function LangSwitch({ className = '' }) {
 function useActiveSection() {
   const [active, setActive] = useState('pagrindinis')
   useEffect(() => {
-    // Diskografija has no nav item; it counts as part of "Apie".
-    const els = [...NAV.map((n) => n.id), 'diskografija'].map((id) => document.getElementById(id)).filter(Boolean)
+    // The video section and Diskografija have no nav item; they count as part of "Apie".
+    const partOfAbout = ['ziurek', 'diskografija']
+    const els = [...NAV.map((n) => n.id), ...partOfAbout].map((id) => document.getElementById(id)).filter(Boolean)
     const io = new IntersectionObserver(
       (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id === 'diskografija' ? 'apie' : e.target.id)),
+        entries.forEach((e) => e.isIntersecting && setActive(partOfAbout.includes(e.target.id) ? 'apie' : e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     )
     els.forEach((el) => io.observe(el))
@@ -294,6 +296,7 @@ function Diskografija() {
             )
           })}
         </ul>
+        <DiskoReels />
       </div>
     </section>
   )
@@ -400,7 +403,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <PlayerProvider>
       <a href="#main" className="skip">{t.skip}</a>
       <Nav />
       <main id="main">
@@ -408,11 +411,12 @@ export default function App() {
         <Marquee />
         <Shows />
         <About />
+        <MediaSection />
         <Diskografija />
         <Contact toast={toast} />
       </main>
       <Footer />
       {toastNode}
-    </>
+    </PlayerProvider>
   )
 }
