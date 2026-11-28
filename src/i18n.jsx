@@ -33,7 +33,7 @@ export const STRINGS = {
     shows: {
       kicker: 'Turo datos ir bilietai',
       title: 'Pasirodymai',
-      lead: 'Bilietus parduoda Paysera. Spausk „Bilietai“ prie savo miesto ir pateksi tiesiai į renginio puslapį.',
+      lead: 'Spausk „Bilietai“ prie savo miesto ir pateksi tiesiai į renginio puslapį.',
       emptyLead: 'Miestus ir datas dar dėliojam. Kai prasidės bilietų prekyba, viską rasit čia, o pirmieji sužinos tie, kas seka Godą ir Kristupą Instagrame.',
       buy: 'Bilietai', soon: 'Bilietai netrukus', soldOut: 'Išparduota',
       dateSoon: 'data netrukus', placeSoon: 'Vieta ir data paaiškės netrukus', doors: 'durys',
@@ -106,7 +106,7 @@ export const STRINGS = {
     shows: {
       kicker: 'Tour dates and tickets',
       title: 'Shows',
-      lead: 'Tickets are sold on Paysera. Hit “Tickets” next to your city to go straight to the event page.',
+      lead: 'Hit “Tickets” next to your city to go straight to the event page.',
       emptyLead: 'We’re still lining up the cities and dates. Once tickets go on sale you’ll find them here, and people who follow Goda and Kristupas on Instagram will hear first.',
       buy: 'Tickets', soon: 'Tickets soon', soldOut: 'Sold out',
       dateSoon: 'date TBA', placeSoon: 'Venue and date coming soon', doors: 'doors',
