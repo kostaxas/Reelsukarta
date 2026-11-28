@@ -123,6 +123,7 @@ export const media = {
     yt('ZjcUTyoweyA', { who: 'kristupas', title: 'Kaziuko mugė, suvirinimas ir apgavystės' }),
     yt('C8cGhiabuqU', { who: 'kristupas', title: '7 dienos be telefono. Pakeitė mano gyvenimą' }),
     yt('H908-EiqVtc', { who: 'goda', label: 'Goda ir visi jos vyrai #1', title: 'Pravirkdžiau Emilį Jokūbą' }),
+    yt('Sm-tBH2QYo4', { who: 'goda', label: 'Ar aš laukiuosi? #38', title: 'Godos gimtadienis, futbolo varžybos ir ko nesakyti vienišam žmogui?' }),
   ],
   // Reels from the first tour, shown in the Patėvio Diskografija section.
   disko: [
