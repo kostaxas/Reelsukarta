@@ -51,7 +51,7 @@ export const STRINGS = {
     },
     media: {
       kicker: 'Daugiausiai peržiūrų',
-      title: ['Kartu', 'ir atskirai'],
+      title: ['Ką jau', 'priveikę?'],
       lead: 'Čia tik dalis to, ką Goda ir Kristupas kuria: daugiausiai peržiūrų surinkę podkasto „Negirdėti“ ir „Reaguojam“ epizodai, bendri reelsai ir solo video.',
       note: '',
       podcast: 'Podkastas', series: 'Video serija', reels: 'Reelsai', solo: 'Solo',
@@ -124,7 +124,7 @@ export const STRINGS = {
     },
     media: {
       kicker: 'Most watched',
-      title: ['Together', 'and apart'],
+      title: ['What have they', 'pulled off?'],
       lead: 'This is only part of what Goda and Kristupas make: the most watched episodes of the podcast “Negirdėti” and the “Reaguojam” series, joint reels and solo videos.',
       note: 'All videos are in Lithuanian.',
       podcast: 'Podcast', series: 'Video series', reels: 'Reels', solo: 'Solo',

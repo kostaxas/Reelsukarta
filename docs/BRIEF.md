@@ -36,7 +36,7 @@ pulling faces. Previous tour shoot: warm retro Soviet apartment (orange, purple,
 - Pushed to `main`, live at reelsukarta.vercel.app.
 
 ## Addition: videos (Nov 2026)
-- New section `#ziurek` ("Kartu ir atskirai", lilac) between Apie and Patėvio Diskografija; no nav item, it
+- New section `#ziurek` ("Ką jau priveikę?", lilac) between Apie and Patėvio Diskografija; no nav item, it
   highlights "Apie". Podcast "Negirdėti" (featured), "Reaguojam" series, three joint reels, solo videos,
   plus a link to the (NE)GIRDĖTI YouTube channel.
 - Two first-tour reels sit inside Patėvio Diskografija ("Iš turo").

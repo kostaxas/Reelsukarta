@@ -88,7 +88,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
   text-transform: uppercase;
   color: var(--navy);
 }
-.title-mask { display: block; overflow: hidden; padding: 0.16em 0.04em 0.05em 0; margin: -0.16em 0 -0.05em; }
+.title-mask { display: block; overflow: hidden; padding: 0.16em 0.04em 0.32em 0; margin: -0.16em 0 -0.32em; } /* room for Ė/Š above and Ą/Ę tails below */
 .title-mask > span { display: block; }
 
 /* Lilac paint stroke behind a phrase (the poster's name tags) */
@@ -401,7 +401,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 [data-reveal]:not(.is-in):not(.title) { opacity: 0; }
 [data-reveal].is-in:not(.title) { animation: reveal 640ms var(--ease-out) backwards; animation-delay: var(--rd, 0ms); }
 @keyframes reveal { from { opacity: 0; transform: translateY(18px); } }
-.title[data-reveal] .title-mask > span { transform: translateY(105%); transition: transform 820ms var(--ease-out); transition-delay: var(--rd, 0ms); }
+.title[data-reveal] .title-mask > span { transform: translateY(145%); transition: transform 820ms var(--ease-out); transition-delay: var(--rd, 0ms); }
 .title[data-reveal] .title-mask:nth-child(2) > span { transition-delay: calc(var(--rd, 0ms) + 80ms); }
 .title[data-reveal].is-in .title-mask > span { transform: none; }
 .about-text:not(.is-in) .stroke::before { --sx: 0; }
@@ -695,7 +695,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
   .lang-bar { display: none; }
 }
 
-/* ── Videos: "Kartu ir atskirai" (lilac, like the poster's name tags) ── */
+/* ── Videos: "Ką jau priveikę?" (lilac, like the poster's name tags) ── */
 .media { background: var(--lilac); }
 .media .title { font-size: clamp(52px, 8vw, 120px); }
 .media-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 20px 64px; align-items: end; }
