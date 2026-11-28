@@ -245,15 +245,9 @@ export function MediaSection() {
 // Two reels from the first tour, inside the Patėvio Diskografija section.
 export function DiskoReels() {
   const { t } = useLang()
-  const handle = media.disko[0].handle
   return (
     <div className="disko-reels">
-      <div className="disko-reels-copy" data-reveal>
-        <h3 className="disko-reels-title">{t.disko.reels}</h3>
-        <a className="disko-reels-link" href={`https://www.instagram.com/${handle}/`} target="_blank" rel="noopener noreferrer">
-          <Instagram /> @{handle}
-        </a>
-      </div>
+      <h3 className="disko-reels-title" data-reveal>{t.disko.reels}</h3>
       <ul className="rcards rcards-disko">
         {media.disko.map((r, k) => <ReelCard key={r.id} item={r} tilt={k ? 2 : -2} />)}
       </ul>

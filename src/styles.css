@@ -742,7 +742,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .vcard-feature .vcard-thumb { border-radius: 12px; box-shadow: none; }
 .vcard-feature .vcard-meta { padding: 18px 10px 8px; gap: 8px; }
 .vcard-feature .vcard-label { font-size: 16px; }
-.vcard-feature .vcard-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.02; text-transform: uppercase; color: var(--navy); }
+.vcard-feature .vcard-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.22; text-transform: uppercase; color: var(--navy); }
 .vcard-feature .play-badge { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
 .vcard-feature .play-badge svg { width: 34px; height: 34px; }
 
@@ -781,7 +781,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 .rcard-top { position: absolute; z-index: 2; left: 12px; right: 12px; top: 12px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .rcard-top svg { width: 16px; height: 16px; flex: none; }
-.rcard-cap { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 24px); line-height: 1.02; text-transform: uppercase; }
+.rcard-cap { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; font-family: var(--font-display); font-size: clamp(18px, 1.7vw, 24px); line-height: 1.24; text-transform: uppercase; }
 .rcard .play-badge { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
 .rcard .play-badge svg { width: 22px; height: 22px; }
 
@@ -799,10 +799,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 
 /* The first tour's reels, in Diskografija's colours */
 .disko-reels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 32px 64px; align-items: center; margin-top: clamp(72px, 9vw, 120px); }
-.disko-reels-title { margin: 0 0 14px; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; color: var(--amber); }
-.disko-reels-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; color: #f6e6d6; text-decoration: none; border-bottom: 2px solid rgba(246, 230, 214, 0.4); transition: border-color 200ms ease; }
-.disko-reels-link svg { width: 20px; height: 20px; }
-@media (hover: hover) and (pointer: fine) { .disko-reels-link:hover { border-color: var(--orange); } }
+.disko-reels-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; text-transform: uppercase; color: var(--amber); }
 .rcards-disko { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rcards-disko .rcard { border-color: #0d0806; box-shadow: 0 8px 0 #0d0806, 0 24px 40px -16px rgba(0, 0, 0, 0.8); }
 .rcards-disko .play-badge { background: var(--orange); border-color: #0d0806; box-shadow: 0 4px 0 #0d0806; }

@@ -120,7 +120,7 @@ export const media = {
     ig('kristupas.sileika', 'DOD6GVhDHlC', { who: 'duo', title: 'Mergos' }),
   ],
   solo: [
-    yt('ZjcUTyoweyA', { who: 'kristupas', label: 'Prie Šilo', title: 'Kaziuko mugė, suvirinimas ir apgavystės' }),
+    yt('ZjcUTyoweyA', { who: 'kristupas', title: 'Kaziuko mugė, suvirinimas ir apgavystės' }),
     yt('C8cGhiabuqU', { who: 'kristupas', title: '7 dienos be telefono. Pakeitė mano gyvenimą' }),
     yt('H908-EiqVtc', { who: 'goda', label: 'Goda ir visi jos vyrai #1', title: 'Pravirkdžiau Emilį Jokūbą' }),
   ],
