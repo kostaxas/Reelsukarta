@@ -59,6 +59,6 @@ Frame shapes and sizes live in `src/slots.js`.
 
 ## Deploying
 
-The GitHub repo is connected to Vercel. Every push to `main` goes live at reelsukarta.vercel.app;
+The GitHub repo is connected to Vercel. Every push to `main` goes live at www.reelsukarta.com (reelsukarta.com and reelsukarta.vercel.app lead there too);
 every other branch gets its own preview link. The pre-redesign version is kept on the
 `backup/pre-redesign` branch.

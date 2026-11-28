@@ -1,7 +1,7 @@
 # Reels'ų Karta — project brief
 
 ## Context (carry forward)
-- Stack locked: React 18 + Vite 5, deployed on Vercel from `main` (reelsukarta.vercel.app).
+- Stack locked: React 18 + Vite 5, deployed on Vercel from `main` (www.reelsukarta.com; DNS at Interneto vizija).
 - Content lives in `src/content.js`; components in `src/`; images in `public/img/` (WebP, made by `scripts/optimize-images.mjs` with sharp).
 - Backup of the pre-redesign site: branch `backup/pre-redesign` + zip in `../ReelsuKarta-Backups/`.
 
@@ -33,7 +33,7 @@ pulling faces. Previous tour shoot: warm retro Soviet apartment (orange, purple,
 - `npm run build` passes, no console errors.
 - All four nav items scroll to their sections; tickets open Paysera in a new tab or show "netrukus".
 - Verified in the browser at 375px and 1440px, reduced-motion checked.
-- Pushed to `main`, live at reelsukarta.vercel.app.
+- Pushed to `main`, live at www.reelsukarta.com.
 
 ## Addition: videos (Nov 2026)
 - New section `#ziurek` ("Ką jau priveikę?", lilac) between Apie and Patėvio Diskografija; no nav item, it

@@ -33,7 +33,7 @@ export const shows = [
 export const site = {
   name: 'Reels’ų Karta',
   email: 'reelsukarta@gmail.com',
-  url: 'https://reelsukarta.vercel.app',
+  url: 'https://www.reelsukarta.com',
 }
 
 // ── PHOTOS ──────────────────────────────────────────────────────────────────
