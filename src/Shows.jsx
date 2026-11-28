@@ -2,8 +2,15 @@ import { comedians, shows } from './content.js'
 import { Arrow, Instagram } from './Icons.jsx'
 import { ticketUrl, useLang } from './i18n.jsx'
 
+// Today's date in Lithuania as YYYY-MM-DD, whatever the visitor's own time zone.
+export function todayInVilnius(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vilnius', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+}
+
 function upcoming() {
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayInVilnius()
+  // A show stays listed through its own day and disappears at midnight Lithuanian time.
+  // This runs in each visitor's browser, so nothing needs redeploying when a date passes.
   // Dated shows in order, past ones hidden; cities without a date yet go last.
   const dated = shows.filter((s) => s.date && s.date >= today).sort((a, b) => a.date.localeCompare(b.date))
   return [...dated, ...shows.filter((s) => !s.date)]

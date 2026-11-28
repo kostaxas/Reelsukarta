@@ -17,7 +17,7 @@ Open `src/content.js` and add one line per show to `shows`:
 
 - `tickets` empty (`''`) shows "Bilietai netrukus"; add the Paysera link when sales open.
 - `soldOut: true` shows an "Išparduota" stamp.
-- Past dates hide themselves. While the list is empty, the site shows a "coming soon" teaser.
+- Past dates hide themselves: a show stays listed through its day and disappears at midnight Lithuanian time. No redeploy needed. While the list is empty, the site shows a "coming soon" teaser.
 
 ## Adding videos
 
