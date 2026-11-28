@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { comedians, media, youtubeChannel } from './content.js'
+import { comedians, godaPodcastChannel, media, youtubeChannel } from './content.js'
 import { imgSrc } from './slots.js'
 import { pick, useLang } from './i18n.jsx'
 import { Arrow, Close, Instagram, Play, YouTube } from './Icons.jsx'
@@ -247,6 +247,11 @@ export function MediaSection() {
             <li>
               <a className="btn btn-more" href={youtubeChannel} target="_blank" rel="noopener noreferrer">
                 <YouTube /> (Ne)girdėti
+              </a>
+            </li>
+            <li>
+              <a className="btn btn-more" href={godaPodcastChannel} target="_blank" rel="noopener noreferrer">
+                <YouTube /> Ar aš laukiuosi?
               </a>
             </li>
             {comedians.map((c) => (

@@ -107,6 +107,7 @@ const yt = (id, rest) => ({ kind: 'yt', id, url: `https://www.youtube.com/watch?
 const ig = (handle, id, rest) => ({ kind: 'ig', id, handle, url: `https://www.instagram.com/${handle}/reel/${id}/`, ...rest })
 
 export const youtubeChannel = 'https://www.youtube.com/@Negird%C4%97ti'
+export const godaPodcastChannel = 'https://www.youtube.com/@Ara%C5%A1laukiuosi' // Goda's podcast "Ar aš laukiuosi?"
 
 export const media = {
   podcast: yt('HVekJ5NIdwQ', { who: 'duo', label: 'Negirdėti #6', title: 'Apie tėvus, koncertus ir Vitos skyrybas, ft. Vita Žiba' }),
