@@ -90,6 +90,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 }
 .title-mask { display: block; overflow: hidden; padding: 0.16em 0.04em 0.32em 0; margin: -0.16em 0 -0.32em; } /* room for Ė/Š above and Ą/Ę tails below */
 .title-mask > span { display: block; }
+.title-mask + .title-mask { margin-top: -0.43em; } /* cancels the tail room so stacked lines keep their spacing */
 
 /* Lilac paint stroke behind a phrase (the poster's name tags) */
 .stroke {
@@ -697,7 +698,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 
 /* ── Videos: "Ką jau priveikę?" (lilac, like the poster's name tags) ── */
 .media { background: var(--lilac); }
-.media .title { font-size: clamp(52px, 8vw, 120px); }
+.media .title { font-size: clamp(52px, 8vw, 120px); line-height: 1.22; margin-bottom: 0.12em; } /* Ą's tail clears the line below */
 .media-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 20px 64px; align-items: end; }
 .media-head .kicker, .media-head .title { grid-column: 1; }
 .media-lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin: 0; max-width: 44ch; font-size: 19px; }
