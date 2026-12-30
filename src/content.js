@@ -19,6 +19,7 @@
 const PAYSERA = 'https://tickets.paysera.com/lt/event/reels-u-karta-stand-up-pasirodymas-'
 export const shows = [
   { date: '2027-01-21', time: '20:00', doors: '19:00', city: 'Kaunas', venue: 'Džem’pub', tickets: PAYSERA + 'kaunas' },
+  { date: '2027-01-21', time: '22:00', doors: '21:30', city: 'Kaunas', venue: 'Džem’pub', tickets: PAYSERA + 'kaunas-papildomas' },
   { date: '2027-02-05', time: '20:00', doors: '19:00', city: 'Klaipėda', venue: 'Baras Rasãlas', tickets: PAYSERA + 'klaipeda' },
   { date: '2027-02-06', time: '19:00', doors: '18:00', city: 'Marijampolė', venue: 'Nica', tickets: PAYSERA + 'marijampole' },
   { date: '2027-02-13', time: '20:30', doors: '19:00', city: 'Palanga', venue: 'Rąžė', tickets: PAYSERA + 'palanga' },

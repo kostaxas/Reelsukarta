@@ -7,12 +7,15 @@ export function todayInVilnius(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vilnius', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
 
+// Two shows can share a day (Kaunas has an extra one), so order by date and then start time.
+const startsAt = (s) => `${s.date} ${s.time || ''}`
+
 function upcoming() {
   const today = todayInVilnius()
   // A show stays listed through its own day and disappears at midnight Lithuanian time.
   // This runs in each visitor's browser, so nothing needs redeploying when a date passes.
   // Dated shows in order, past ones hidden; cities without a date yet go last.
-  const dated = shows.filter((s) => s.date && s.date >= today).sort((a, b) => a.date.localeCompare(b.date))
+  const dated = shows.filter((s) => s.date && s.date >= today).sort((a, b) => startsAt(a).localeCompare(startsAt(b)))
   return [...dated, ...shows.filter((s) => !s.date)]
 }
 
@@ -42,7 +45,7 @@ function ShowStub({ show, index }) {
         ) : show.tickets ? (
           <a className="btn btn-ticket" href={ticketUrl(show.tickets, lang)} target="_blank" rel="noopener noreferrer">
             {s.buy} <Arrow />
-            <span className="sr-only">: {show.city}, {fullDate} ({s.opens})</span>
+            <span className="sr-only">: {show.city}, {fullDate}{show.time && `, ${show.time}`} ({s.opens})</span>
           </a>
         ) : (
           <span className="btn btn-ticket is-off" aria-disabled="true">{s.soon}</span>
@@ -91,7 +94,7 @@ export default function Shows() {
           <>
             <p className="shows-lead" data-reveal>{s.lead}</p>
             <ol className="stubs">
-              {list.map((show, k) => <ShowStub key={(show.date || 'tba') + show.city} show={show} index={k} />)}
+              {list.map((show, k) => <ShowStub key={`${show.date || 'tba'} ${show.time || ''} ${show.city}`} show={show} index={k} />)}
             </ol>
           </>
         ) : (
